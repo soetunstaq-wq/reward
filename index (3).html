@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6b2f20">
+<title>အောင်ကံပွင့်</title>
+<style>
+:root{--brown:#6b2f20;--gold:#f5c65d;--cream:#fff8e9;--ink:#30221d;--muted:#806f66;--green:#26734d;--red:#a13d2a}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#fff8e9,#f5e4c7);font-family:system-ui,"Noto Sans Myanmar",sans-serif;color:var(--ink);min-height:100vh}
+header{background:linear-gradient(120deg,#542317,#8c4428);color:#fff;text-align:center;padding:20px 16px 16px;box-shadow:0 4px 18px #4c241833}
+.logo{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;background:var(--gold);color:var(--brown);font-size:26px;font-weight:900;border:3px solid #ffe8a6}
+h1{font-size:22px;margin:2px 0}
+.sub{font-size:12px;color:#ffe7c4}
+main{max-width:520px;margin:16px auto;padding:0 14px 30px}
+.card{background:#fffdf8;border:1px solid #ead8bd;border-radius:18px;padding:18px;box-shadow:0 8px 24px #58351a12;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 10px;color:var(--brown)}
+p{line-height:1.65;margin:6px 0}
+.hint{font-size:13px;color:var(--muted)}
+input,button{font:inherit}
+input{width:100%;padding:13px;border:1.5px solid #d9c5aa;border-radius:12px;background:#fff;font-size:16px;outline:none;margin-top:8px}
+input:focus{border-color:var(--brown)}
+button{border:0;border-radius:12px;padding:13px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--brown);color:#fff;width:100%;margin-top:12px}
+.secondary{background:#f2e5d3;color:var(--brown)}
+.google{background:#fff;border:1.5px solid #d9c5aa;color:#30221d;width:100%;margin-top:14px}
+button:disabled{opacity:.55}
+.msg{margin-top:10px;font-size:14px;min-height:20px;font-weight:600}
+.err{color:var(--red)}.ok{color:var(--green)}
+.hidden{display:none!important}
+.center{text-align:center}
+.pointsBox{background:linear-gradient(120deg,#6b2f20,#8c4428);color:#fff;border-radius:18px;padding:16px;text-align:center;margin-bottom:14px}
+.pointsBox b{display:block;font-size:42px;color:var(--gold);line-height:1.2}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;padding:11px 6px;font-size:14px}
+.tabs .active{background:var(--brown);color:#fff}
+.pkg{display:flex;justify-content:space-between;align-items:center;border:1.5px solid #e2d1b6;border-radius:12px;padding:12px;margin-top:8px;cursor:pointer;background:#fff}
+.pkg.sel{border-color:var(--brown);background:#fff1d6}
+.pkg.dis{opacity:.5}
+.pkg span:last-child{font-weight:800;color:var(--brown)}
+.item{border-bottom:1px solid #eee0cb;padding:10px 0;font-size:14px}
+.item:last-child{border:0}
+.badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700}
+.b-pending{background:#fff1c2;color:#8a6200}.b-done{background:#d9f2e3;color:#1d6b43}.b-rejected{background:#f8d9d3;color:#a13d2a}
+.result{text-align:center;padding:10px 0 2px}
+.bigPts{font-size:64px;font-weight:900;color:var(--green);animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:4px 16px 24px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">A</div>
+  <h1>အောင်ကံပွင့်</h1>
+  <div class="sub">ပွင့်စုပြီး ML Diamond လဲလှယ်ပါ</div>
+</header>
+<main>
+
+<!-- Loading -->
+<section id="sLoading" class="card center"><p>ခဏစောင့်ပါ...</p></section>
+
+<!-- Login -->
+<section id="sLogin" class="card hidden">
+  <h2>အကောင့်ဝင်ရန်</h2>
+  <p class="hint">သင့်ပွင့်တွေကို သိမ်းထားနိုင်ဖို့ Gmail နဲ့ ဝင်ပါ။ ဘယ်ဖုန်းကနေဝင်ဝင် ပွင့်တွေ အတူတူပဲ ပေါ်ပါမယ်။</p>
+  <button class="google" onclick="loginGoogle()">🔐 Google (Gmail) နဲ့ ဝင်မယ်</button>
+  <div id="loginMsg" class="msg err"></div>
+</section>
+
+<!-- Phone profile -->
+<section id="sPhone" class="card hidden">
+  <h2>သင့်အချက်အလက်</h2>
+  <p class="hint">တစ်ကြိမ်သာ ဖြည့်ရပါမယ်။ ဆုပေးဖို့ ဆက်သွယ်ရာမှာ သုံးပါမယ်။</p>
+  <input id="nameInput" placeholder="နာမည်">
+  <input id="phoneInput" type="tel" inputmode="tel" placeholder="ဖုန်းနံပါတ် (ဥပမာ 09xxxxxxxxx)">
+  <button class="primary" onclick="saveProfile()">သိမ်းမယ်</button>
+  <div id="phoneMsg" class="msg err"></div>
+</section>
+
+<!-- Main -->
+<section id="sMain" class="hidden">
+  <div class="pointsBox">
+    <div style="font-size:13px;color:#ffe7c4" id="who"></div>
+    <div>သင့်ပွင့်စုစုပေါင်း</div>
+    <b id="pointsNow">0</b>
+  </div>
+
+  <div class="tabs">
+    <button id="tPlay" class="active" onclick="tab('play')">🎁 ကုဒ်ထည့်</button>
+    <button id="tShop" class="secondary" onclick="tab('shop')">💎 Diamond</button>
+    <button id="tHist" class="secondary" onclick="tab('hist')">📜 မှတ်တမ်း</button>
+  </div>
+
+  <div id="pPlay">
+    <div class="card">
+      <h2>ကံစမ်းကုဒ် ထည့်ပါ</h2>
+      <p class="hint">မုန့်ထုပ်ထဲက ကုဒ်ကို ရိုက်ထည့်ပါ။ ကုဒ်တစ်ခုကို တစ်ကြိမ်သာ သုံးလို့ရပါမယ်။</p>
+      <input id="codeInput" maxlength="16" autocomplete="off" autocapitalize="characters" placeholder="ဥပမာ - AB12C-D34EF">
+      <button class="primary" id="playBtn" onclick="redeemCode()">ကုဒ်စစ်မယ်</button>
+      <div id="codeMsg" class="msg"></div>
+      <div id="codeResult" class="result hidden">
+        <div>ဂုဏ်ယူပါတယ်! ရရှိတဲ့ပွင့်</div>
+        <div class="bigPts" id="gotPts">0</div>
+        <div class="ok" style="font-weight:700">သင့်အကောင့်ထဲ ပေါင်းထည့်ပြီးပါပြီ ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pShop" class="hidden">
+    <div class="card">
+      <h2>ML Diamond လဲရန်</h2>
+      <div id="pkgList"></div>
+      <input id="mlId" inputmode="numeric" placeholder="Mobile Legends ID">
+      <input id="zoneId" inputmode="numeric" placeholder="Server (Zone) ID">
+      <button class="primary" id="shopBtn" onclick="exchange()">လဲမယ်</button>
+      <div id="shopMsg" class="msg"></div>
+      <p class="hint">တောင်းဆိုပြီးရင် ဆိုင်ကနေ ID ထဲကို Diamond ထည့်ပေးပါမယ်။ အခြေအနေကို မှတ်တမ်းမှာ ကြည့်နိုင်ပါတယ်။</p>
+    </div>
+  </div>
+
+  <div id="pHist" class="hidden">
+    <div class="card">
+      <h2>လဲထားတဲ့ မှတ်တမ်း</h2>
+      <div id="histList" class="hint">မှတ်တမ်းမရှိသေးပါ။</div>
+    </div>
+  </div>
+
+  <button class="secondary" style="width:100%" onclick="logout()">ထွက်မယ်</button>
+</section>
+</main>
+<footer>အောင်ကံပွင့် Reward App</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,runTransaction,serverTimestamp,collection,query,where,getDocs,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ====== ဒီနေရာမှာ Firebase config ကို အစားထိုးပါ ====== */
+const firebaseConfig = {
+  apiKey: "AIzaSyA5v4TLuwiQE9O9-nx5-aBVapbEcDMY0n4",
+  authDomain: "aungkanpwint.firebaseapp.com",
+  projectId: "aungkanpwint",
+  appId: "1:190729963741:web:3efe88865a2207ce2b3334"
+};
+/* ================================================== */
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let user=null, profile=null, config=null, unsub=null, selPkg=null;
+
+function show(id){['sLoading','sLogin','sPhone','sMain'].forEach(s=>$(s).classList.toggle('hidden',s!==id))}
+function msg(el,text,ok){el.textContent=text;el.className='msg '+(ok?'ok':'err')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+window.loginGoogle=async()=>{
+  try{await signInWithPopup(auth,new GoogleAuthProvider())}
+  catch(e){msg($('loginMsg'),'ဝင်လို့မရပါ။ ပြန်စမ်းပါ။ ('+(e.code||e.message)+')')}
+};
+window.logout=()=>signOut(auth);
+
+onAuthStateChanged(auth,async u=>{
+  user=u;
+  if(unsub){unsub();unsub=null}
+  if(!u){profile=null;show('sLogin');return}
+  show('sLoading');
+  try{
+    const uref=doc(db,'users',u.uid);
+    const s=await getDoc(uref);
+    if(!s.exists()) await setDoc(uref,{points:0,email:u.email||'',name:u.displayName||'',phone:'',createdAt:serverTimestamp()});
+    const c=await getDoc(doc(db,'settings','config'));
+    config=c.exists()?c.data():{packages:{}};
+    unsub=onSnapshot(uref,snap=>{profile=snap.data();render()});
+    renderPackages();
+    loadHistory();
+  }catch(e){
+    show('sLogin');msg($('loginMsg'),'Server နဲ့ ချိတ်ဆက်မရပါ။ ('+(e.code||e.message)+')');
+  }
+});
+
+function render(){
+  if(!profile)return;
+  if(!profile.phone){show('sPhone');$('nameInput').value=profile.name||'';return}
+  show('sMain');
+  $('who').textContent=(profile.name||'')+' • '+(profile.phone||'');
+  $('pointsNow').textContent=profile.points||0;
+  renderPackages();
+}
+
+window.saveProfile=async()=>{
+  const phone=$('phoneInput').value.replace(/[\s-]/g,'');
+  const name=$('nameInput').value.trim();
+  if(!name){msg($('phoneMsg'),'နာမည်ထည့်ပါ။');return}
+  if(!/^(\+?95|0)9\d{7,10}$/.test(phone)){msg($('phoneMsg'),'ဖုန်းနံပါတ် မမှန်ပါ။ (09xxxxxxxxx)');return}
+  try{await updateDoc(doc(db,'users',user.uid),{phone,name})}
+  catch(e){msg($('phoneMsg'),'သိမ်းလို့မရပါ။ ('+(e.code||e.message)+')')}
+};
+
+window.tab=t=>{
+  [['play','tPlay','pPlay'],['shop','tShop','pShop'],['hist','tHist','pHist']].forEach(([k,b,p])=>{
+    $(b).className=k===t?'active':'secondary';
+    $(p).classList.toggle('hidden',k!==t);
+  });
+  if(t==='hist')loadHistory();
+};
+
+/* ---------- ကုဒ်ထည့်ခြင်း ---------- */
+window.redeemCode=async()=>{
+  const m=$('codeMsg'),r=$('codeResult'),btn=$('playBtn');
+  r.classList.add('hidden');m.textContent='';
+  const code=$('codeInput').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!code){msg(m,'ကုဒ်ထည့်ပေးပါ။');return}
+  if(code.length!==10){msg(m,'ကုဒ် မှားနေပါတယ်။ ပြန်စစ်ပေးပါ။');return}
+  btn.disabled=true;
+  try{
+    const pts=await runTransaction(db,async tx=>{
+      const cref=doc(db,'codes',code), uref=doc(db,'users',user.uid);
+      const cs=await tx.get(cref);
+      if(!cs.exists()) throw new Error('INVALID');
+      const c=cs.data();
+      if(c.used) throw new Error('USED');
+      const us=await tx.get(uref);
+      tx.update(cref,{used:true,usedBy:user.uid,usedByEmail:user.email||'',usedAt:serverTimestamp()});
+      tx.update(uref,{points:(us.data().points||0)+c.points,lastCode:code});
+      return c.points;
+    });
+    $('gotPts').textContent=pts;
+    r.classList.remove('hidden');
+    $('codeInput').value='';
+  }catch(e){
+    if(e.message==='INVALID') msg(m,'ကုဒ် မှားနေပါတယ်။ ပြန်စစ်ပေးပါ။');
+    else if(e.message==='USED') msg(m,'ဒီကုဒ်ကို အသုံးပြုပြီးသားဖြစ်လို့ ထပ်သုံးလို့မရပါ။');
+    else{
+      // တစ်ပြိုင်နက်ထည့်မိတာ/network ပြဿနာ ဖြစ်နိုင်လို့ ပြန်စစ်
+      try{
+        const s=await getDoc(doc(db,'codes',code));
+        if(!s.exists()) msg(m,'ကုဒ် မှားနေပါတယ်။ ပြန်စစ်ပေးပါ။');
+        else if(s.data().used) msg(m,'ဒီကုဒ်ကို အသုံးပြုပြီးသားဖြစ်လို့ ထပ်သုံးလို့မရပါ။');
+        else msg(m,'မအောင်မြင်ပါ။ အင်တာနက်စစ်ပြီး ပြန်စမ်းပါ။');
+      }catch(_){msg(m,'မအောင်မြင်ပါ။ အင်တာနက်စစ်ပြီး ပြန်စမ်းပါ။')}
+    }
+  }
+  btn.disabled=false;
+};
+
+/* ---------- Diamond လဲခြင်း ---------- */
+function renderPackages(){
+  const box=$('pkgList');if(!box||!config)return;
+  const pts=(profile&&profile.points)||0;
+  const pk=Object.entries(config.packages||{}).filter(([k,v])=>v&&v.cost>0);
+  if(!pk.length){box.innerHTML='<p class="hint">လောလောဆယ် လဲလှယ်စရာ မရှိသေးပါ။</p>';return}
+  box.innerHTML=pk.map(([k,v])=>`<div class="pkg ${selPkg===k?'sel':''} ${pts<v.cost?'dis':''}" onclick="pickPkg('${esc(k)}')"><span>💎 ${esc(v.label)}</span><span>${v.cost} ပွင့်</span></div>`).join('');
+}
+window.pickPkg=k=>{selPkg=k;renderPackages()};
+
+window.exchange=async()=>{
+  const m=$('shopMsg'),btn=$('shopBtn');
+  const mlId=$('mlId').value.trim(),zone=$('zoneId').value.trim();
+  if(!selPkg){msg(m,'လဲမယ့် Diamond ကို ရွေးပါ။');return}
+  if(!/^\d{5,12}$/.test(mlId)||!/^\d{3,6}$/.test(zone)){msg(m,'ML ID နဲ့ Server ID ကို မှန်အောင်ထည့်ပါ။');return}
+  const pkg=config.packages[selPkg];
+  if(!confirm(`${pkg.label} ကို ${pkg.cost} ပွင့်နဲ့ လဲမလား?\nML ID: ${mlId} (${zone})`))return;
+  btn.disabled=true;
+  try{
+    await runTransaction(db,async tx=>{
+      const uref=doc(db,'users',user.uid);
+      const us=await tx.get(uref);
+      const cur=us.data().points||0;
+      if(cur<pkg.cost) throw new Error('NOPOINTS');
+      const rref=doc(collection(db,'redeems'));
+      tx.set(rref,{uid:user.uid,email:user.email||'',phone:us.data().phone||'',name:us.data().name||'',mlId,zoneId:zone,pkg:selPkg,label:pkg.label,cost:pkg.cost,status:'pending',createdAt:serverTimestamp()});
+      tx.update(uref,{points:cur-pkg.cost,lastRedeem:rref.id});
+    });
+    msg(m,'တောင်းဆိုပြီးပါပြီ ✅ ဆိုင်က မကြာခင် ထည့်ပေးပါမယ်။',true);
+    loadHistory();
+  }catch(e){
+    msg(m,e.message==='NOPOINTS'?'ပွင့် မလုံလောက်သေးပါ။':'မအောင်မြင်ပါ။ ပြန်စမ်းပါ။ ('+(e.code||e.message)+')');
+  }
+  btn.disabled=false;
+};
+
+async function loadHistory(){
+  try{
+    const s=await getDocs(query(collection(db,'redeems'),where('uid','==',user.uid)));
+    const rows=s.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    const label={pending:'စောင့်ဆိုင်းဆဲ',done:'ထည့်ပေးပြီး',rejected:'ပယ်ချ (ပွင့်ပြန်ရ)'};
+    $('histList').innerHTML=rows.length?rows.map(r=>`<div class="item"><b>💎 ${esc(r.label)}</b> — ${r.cost} ပွင့်<br>ID: ${esc(r.mlId)} (${esc(r.zoneId)})<br><span class="badge b-${esc(r.status)}">${label[r.status]||esc(r.status)}</span> <span class="hint">${r.createdAt?r.createdAt.toDate().toLocaleString():''}</span></div>`).join(''):'မှတ်တမ်းမရှိသေးပါ။';
+  }catch(e){}
+}
+</script>
+</body>
+</html>
